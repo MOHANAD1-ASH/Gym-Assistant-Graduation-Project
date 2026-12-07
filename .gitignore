@@ -223,3 +223,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# .NET
+bin/
+obj/
+.vs/
+TestResults/
+
+# IDE
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
