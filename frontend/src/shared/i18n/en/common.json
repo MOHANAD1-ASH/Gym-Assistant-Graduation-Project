@@ -1,0 +1,20 @@
+{
+  "appName": "GymAssistant",
+  "offlineBanner": "You are offline. Showing saved plans; new logs will sync automatically.",
+  "nav": {
+    "dashboard": "Dashboard",
+    "nutrition": "Nutrition",
+    "workouts": "Workouts",
+    "tracker": "Body Tracker",
+    "chat": "Coach Chat",
+    "inbody": "InBody",
+    "profile": "Profile",
+    "admin": "Admin"
+  },
+  "actions": {
+    "confirm": "Confirm",
+    "save": "Save",
+    "cancel": "Cancel",
+    "switchLanguage": "العربية"
+  }
+}

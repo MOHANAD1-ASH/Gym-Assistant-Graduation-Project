@@ -1,0 +1,21 @@
+[dir='rtl'] {
+  font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+}
+
+[dir='ltr'] {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.inline-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.text-start {
+  text-align: start;
+}
+
+.text-end {
+  text-align: end;
+}

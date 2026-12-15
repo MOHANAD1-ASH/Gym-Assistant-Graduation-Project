@@ -1,0 +1,36 @@
+:root {
+  /* Main: forest green */
+  --green-700: #1F4D3A;   /* primary: buttons, headings, active states */
+  --green-500: #2E6B52;   /* hover, secondary green */
+  --green-100: #D6E8DF;   /* success and soft green backgrounds */
+
+  /* Main: cream */
+  --cream-100: #FBF6EC;   /* page background */
+  --cream-50:  #FFFDF8;   /* cards, text on green */
+  --cream-300: #E9DDC3;   /* borders, bar tracks, dividers */
+
+  /* Main/Neutral: dark brown (warm typography, espresso surfaces, earthy accents) */
+  --brown-900: #2A1D15;   /* primary body text, strong headings, dark modal/tracker headers */
+  --brown-700: #4A3528;   /* secondary headings, active icons, workout intensity badges */
+  --brown-500: #755B4B;   /* muted labels, timestamps, placeholders */
+  --brown-200: #D8C7B8;   /* warm subtle dividers, disabled borders */
+
+  /* Secondary: coral (alerts, warnings, streaks, macro highlights) */
+  --coral-600: #C84B31;   /* errors, destructive actions, RequiresDoctor flag */
+  --coral-500: #E06D53;   /* streak flame, calorie/macro highlight, secondary CTA */
+  --coral-100: #FCE8E3;   /* soft warning / medical disclaimer banner background */
+
+  /* Semantic Aliases */
+  --bg-page: var(--cream-100);
+  --bg-card: var(--cream-50);
+  --bg-dark-surface: var(--brown-900);
+  --text-primary: var(--brown-900);
+  --text-secondary: var(--brown-500);
+  --text-on-dark: var(--cream-50);
+  --border-default: var(--cream-300);
+
+  /* Layout & Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
