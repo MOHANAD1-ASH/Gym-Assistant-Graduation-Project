@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="LevelingFit.Api/LevelingFit.Api.csproj" />
+  <Project Path="src/LevelingFit.Application/LevelingFit.Application.csproj" />
+  <Project Path="src/LevelingFit.Domain/LevelingFit.Domain.csproj" />
+  <Project Path="src/LevelingFit.Infrastructure/LevelingFit.Infrastructure.csproj" />
+  <Project Path="tests/LevelingFit.Tests/LevelingFit.Tests.csproj" />
+</Solution>
