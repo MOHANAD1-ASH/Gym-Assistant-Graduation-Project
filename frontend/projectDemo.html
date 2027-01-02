@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مساعد اللياقة الذكي</title>
+<meta name="claude:search" content="ديمو تفاعلي بالعربية لتطبيق لياقة: الخطة اليومية، التمارين، متتبع الحركة، التغذية، المحادثة، إن بودي، الملف الشخصي والإدارة. البيانات تجريبية.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--g7:#1F4D3A;--g5:#2E6B52;--g1:#D6E8DF;--bg:#FBF6EC;--card:#FFFDF8;--line:#E9DDC3;--ink:#2A1D15;--mut:#755B4B;--co:#E06D53;--co6:#C84B31;--co1:#FCE8E3;--on:#FFFDF8;--head:#1F4D3A;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif}
+h1,h2,h3,.num{font-family:Alexandria,system-ui,sans-serif;color:var(--head);line-height:1.35;margin:0}
+h1{font-size:1.7rem}h2{font-size:1.05rem}.num{font-size:2rem;font-weight:800}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:.45rem 1rem}
+.p{background:#1F4D3A;color:var(--on);border-color:#1F4D3A}.p:hover{background:#2E6B52}
+:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.45rem .7rem;width:100%}
+input[type=checkbox]{width:auto;accent-color:#2E6B52}
+.app{display:grid;grid-template-columns:210px 1fr;min-height:100%}
+main{padding:1.6rem;max-width:1000px;width:100%;min-width:0}
+.mut{color:var(--mut)}.row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:1.2rem;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem}
+.li{display:flex;justify-content:space-between;align-items:center;gap:.7rem;padding:.65rem 0;border-bottom:1px solid var(--line)}
+.li:last-child{border:0}
+.track{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.track i{display:block;height:100%;background:var(--co);transition:width .4s}
+.bar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem;margin-top:1.2rem}
+.bar svg{width:100%;max-height:170px}.plate{transition:transform .5s,opacity .3s}
+.warn{background:var(--co1);border-radius:12px;padding:.8rem 1rem;margin-top:1rem}
+.msg{padding:.6rem .9rem;border-radius:12px;margin:.4rem 0;max-width:85%;width:fit-content;background:var(--g1)}
+.me{background:#1F4D3A;color:var(--on);margin-inline-start:auto}
+.solo{max-width:460px;margin:6vh auto;padding:1rem}.solo .card{display:grid;gap:.8rem}
+#toast{position:fixed;bottom:0;left:50%;translate:-50%;margin-bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:#1F4D3A;color:#FFFDF8;padding:.5rem 1.2rem;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .3s;}
+.app{grid-template-columns:232px minmax(0,1fr);align-items:start}
+.side{position:sticky;top:12px;margin:12px;height:calc(100vh - 24px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1rem .7rem;display:flex;flex-direction:column;gap:4px}
+.side b{font-family:Alexandria;color:#1F4D3A;padding:.2rem .7rem 1rem}
+.side a,.tabs a,.tabs summary{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--mut);border-radius:12px;padding:.55rem .75rem;cursor:pointer;transition:background .2s,color .2s}
+.side a:hover{background:var(--g1);color:#1F4D3A}
+.side a[aria-current],.tabs a[aria-current]{background:#1F4D3A;color:#FFFDF8;font-weight:600}
+.side button{margin-top:auto}
+nav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs{display:none}
+main{margin-inline:auto}
+.card{border-radius:20px;box-shadow:0 6px 20px -14px #755B4B66}
+button{border-radius:12px;transition:transform .15s,background .2s}button:active{transform:scale(.97)}
+input,select{border-radius:12px}
+main>*{animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:760px){.app{display:block}.side{display:none}main{padding:1rem 1rem 6.5rem}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 8px 8px;margin-bottom:env(safe-area-inset-bottom,0px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px;gap:4px;box-shadow:0 8px 24px -10px #755B4B80}
+.tabs>a,.tabs summary{flex-direction:column;gap:0;padding:.35rem 0;font-size:11px;list-style:none}
+.tabs summary::-webkit-details-marker{display:none}
+.more{position:absolute;bottom:calc(100% + 8px);inset-inline-end:0;width:210px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:grid;gap:4px}
+#toast{margin-bottom:6rem}}
+</style>
+</head>
+<body>
+<div id="root"></div><div id="toast" role="status"></div>
+<script>
+const S={in:0,step:0,goal:'بناء عضلات',w:78,days:4,water:3,
+ex:[['سكوات','4 × 10',0],['ضغط صدر بالدمبل','3 × 12',0],['سحب ظهر','3 × 12',0],['بلانك','3 × 40 ثانية',0]],
+meals:[['فول بالزيت وبيض وعيش بلدي',520,28],['فراخ مشوية ورز وسلطة',710,52]],
+scan:null,reps:0,run:0,fix:0,chat:[[0,'أهلاً! اسألني عن أكلك أو تمرينك.']],prefs:[1,1,0]};
+let L=1;const D=[['مساعد اللياقة الذكي', 'Smart Fitness Assistant'], ['مساعد اللياقة', 'Fitness Assistant'], ['صباح الخير يا أحمد', 'Good morning, Ahmed'], ['هدفك: ', 'Your goal: '], [' يوم متواصل', '-day streak'], ['بار النهارده', "Today's barbell"], ['تقدم اليوم', "Today's progress"], [' أطباق', ' plates'], ['كل تمرين أو وجبة تسجلها بتضيف طبق على البار. 8 أكواب مياه بطبق كمان.', 'Each exercise or meal you log adds a plate. 8 glasses of water add one more.'], ['تغذية اليوم', "Today's nutrition"], ['السعرات', 'Calories'], ['البروتين', 'Protein'], ['المياه: ', 'Water: '], [' من 8 أكواب', ' of 8 glasses'], ['أضف كوب', 'Add a glass'], ['اتضاف كوب', 'Glass added'], ['تمرين اليوم: جسم كامل', 'Today: full body'], ['تمرين اليوم', "Today's workout"], ['خلصت ', 'Done: '], [' تمارين.', ' exercises.'], ['افتح التمرين', 'Open workout'], [' أيام في الأسبوع', ' days a week'], ['الإنجاز', 'Progress'], ['تابع السكوات بالكاميرا', 'Track squats with camera'], ['سكوات', 'Squat'], ['ضغط صدر بالدمبل', 'Dumbbell chest press'], ['سحب ظهر', 'Back row'], ['بلانك', 'Plank'], [' ثانية', ' sec'], ['متتبع الأداء', 'Form tracker'], ['محاكاة: الديمو لا يفتح الكاميرا.', 'Simulation: the demo does not open the camera.'], ['عدة صحيحة', 'Good rep'], ['عدة', 'reps'], ['ابدأ النزول', 'Go down'], ['اضغط ابدأ', 'Press Start'], ['ممتاز، اطلع', 'Great, come up'], ['إيقاف', 'Stop'], ['ابدأ', 'Start'], ['تصفير', 'Reset'], ['التغذية', 'Nutrition'], ['وجبات اليوم', "Today's meals"], ['فول بالزيت وبيض وعيش بلدي', 'Fava beans, eggs and baladi bread'], ['فراخ مشوية ورز وسلطة', 'Grilled chicken, rice and salad'], [' جم بروتين', ' g protein'], [' سعر تقريباً', ' kcal approx.'], [' سعر النهارده.', ' kcal left today.'], ['فاضلك ', 'You have '], [' سعر', ' kcal'], ['سعر', 'kcal'], ['حذف', 'Delete'], ['سجّل أول وجبة من تصوير الأكل.', 'Log your first meal with a food photo.'], ['تصوير الأكل', 'Food scan'], ['نتيجة تجريبية ثابتة. راجعها قبل الحفظ.', 'Fixed sample result. Review it before saving.'], ['كشري (طبق متوسط)', 'Koshari (medium plate)'], ['كشري', 'Koshari'], ['الثقة: 82٪', 'Confidence: 82%'], ['الوزن بالجرام', 'Weight in grams'], ['تأكيد وحفظ', 'Confirm and save'], ['جرّب صورة تجريبية', 'Try a sample photo'], ['اكتب وزن أكبر من صفر', 'Enter a weight above zero'], ['اتحفظت الوجبة', 'Meal saved'], ['مساعد التغذية', 'Nutrition assistant'], ['ردود جاهزة للعرض، مش موديل حقيقي.', 'Scripted replies, not a real model.'], ['أهلاً! اسألني عن أكلك أو تمرينك.', 'Hi! Ask me about your food or workout.'], ['آكل إيه بعد التمرين؟', 'What should I eat after training?'], ['فاضلي كام سعر؟', 'How many calories are left?'], ['ركبتي بتوجعني', 'My knee hurts'], ['وقّف التمرين اللي بيوجعك واستشر طبيب قبل ما تكمل.', 'Stop the exercise that hurts and see a doctor before continuing.'], ['وجبة فيها بروتين وكربوهيدرات، زي فراخ ورز أو زبادي وموز.', 'A meal with protein and carbs, like chicken and rice, or yogurt and banana.'], ['السؤال ده خارج الردود التجريبية. جرّب واحد من الأسئلة المقترحة.', 'That is outside the sample replies. Try a suggested question.'], ['سؤالك', 'Your question'], ['اكتب سؤالك', 'Type your question'], ['إرسال', 'Send'], ['المحادثة', 'Chat'], ['تقرير إن بودي', 'InBody report'], ['إن بودي', 'InBody'], ['تم تأكيد القراءات.', 'Readings confirmed.'], ['محتاج تأكيدك:', 'Please confirm:'], [' كتلة العضلات المقروءة 63 كجم، وده رقم كبير بالنسبة لوزنك. القيمة الصح؟', ' muscle mass was read as 63 kg, which is high for your weight. What is the correct value?'], ['كتلة العضلات', 'Muscle mass'], ['تأكيد القيمة', 'Confirm value'], ['تم التأكيد', 'Confirmed'], ['القراءات', 'Readings'], ['نسبة الدهون', 'Body fat'], ['كتلة الدهون', 'Fat mass'], ['الكتلة الخالية من الدهون', 'Fat-free mass'], ['مؤشر كتلة الجسم', 'BMI'], ['الوزن آخر 4 شهور', 'Weight, last 4 months'], ['الملف الشخصي', 'Profile'], ['بياناتك', 'Your details'], ['الهدف: ', 'Goal: '], ['الوزن: ', 'Weight: '], ['أيام التمرين: ', 'Training days: '], ['تعديل البيانات', 'Edit details'], ['الإشعارات', 'Notifications'], ['تذكير التمرين', 'Workout reminder'], ['تذكير المياه', 'Water reminder'], ['ملخص أسبوعي', 'Weekly summary'], ['تسجيل الخروج', 'Sign out'], ['اتحفظ', 'Saved'], ['لوحة الإدارة', 'Admin panel'], ['أرقام تجريبية', 'Sample figures'], ['مستخدم', 'users'], ['تمرين في المكتبة', 'exercises in library'], ['حالات محتاجة مراجعة طبيب', 'Cases needing medical review'], ['ألم في الركبة', 'Knee pain'], ['ضغط دم مرتفع', 'High blood pressure'], ['تمت المراجعة', 'Mark reviewed'], ['اتراجعت ✓', 'Reviewed ✓'], ['الرئيسية', 'Home'], ['التمارين', 'Workouts'], ['هدفك إيه؟', 'What is your goal?'], ['قبل ما نبدأ', 'Before we start'], ['الهدف', 'Goal'], ['بناء عضلات', 'Build muscle'], ['خسارة دهون', 'Lose fat'], ['لياقة عامة', 'General fitness'], ['الوزن بالكيلو', 'Weight (kg)'], ['أيام التمرين في الأسبوع', 'Training days per week'], ['التطبيق لا يغني عن استشارة الطبيب. لو عندك إصابة أو مرض مزمن، اسأل طبيبك قبل التمرين.', 'This app does not replace a doctor. If you have an injury or chronic condition, ask your doctor before training.'], ['قرأت التنبيه وموافق', 'I have read this and agree'], ['وافق على التنبيه الأول', 'Accept the notice first'], ['اعرض خطتي', 'Show my plan'], ['التالي', 'Next'], ['تمرينك وأكلك وقياساتك في مكان واحد.', 'Your training, food and measurements in one place.'], ['البريد', 'Email'], ['كلمة السر', 'Password'], ['دخول', 'Sign in'], ['ديمو للعرض: كل البيانات تجريبية.', 'Demo only: all data is sample data.'], ['الوزن', 'Weight'], ['تمارين', 'exercises'], [' كجم', ' kg'], [' جم', ' g'], [' من ', ' of '], ['٪', '%']].concat([['، ',', '],['المزيد','More']]).sort((a,b)=>b[0].length-a[0].length);
+const tr=h=>L?D.reduce((s,p)=>s.split(p[0]).join(p[1]),h):h,LB=()=>`<button type="button" data-a="lang">${L?'عربي':'English'}</button>`;
+const $=s=>document.querySelector(s),root=$('#root');
+const sum=i=>S.meals.reduce((a,m)=>a+m[i],0),done=()=>S.ex.filter(e=>e[2]).length;
+let timer,tt;
+function toast(t){const e=$('#toast');e.textContent=tr(t);e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,2200)}
+const meter=(l,v,max,u)=>`<div style="margin:.7rem 0"><div class="row between"><span>${l}</span><span class="mut">${v} من ${max} ${u}</span></div><div class="track"><i style="width:${Math.min(100,v/max*100)}%"></i></div></div>`;
+function barbell(){
+ const n=done()+S.meals.length+(S.water>=8?1:0);
+ let p='';for(let i=0;i<8;i++){const side=i%2?1:-1,k=i>>1,h=140-k*22,x=350+side*(150+k*27);
+ p+=`<rect class="plate" x="${x-11}" y="${85-h/2}" width="22" height="${h}" rx="6" fill="${['#1F4D3A','#E06D53','#2E6B52','#C84B31'][k]}" style="opacity:${i<n?1:.12};transform:translateX(${i<n?0:side*30}px)"/>`}
+ return `<div class="bar"><div class="row between"><b>بار النهارده</b><span>${Math.min(n,8)} من 8 أطباق</span></div><svg viewBox="0 0 700 170" role="img" aria-label="تقدم اليوم"><rect x="40" y="80" width="620" height="10" rx="5" fill="#E9DDC3"/><rect x="215" y="73" width="14" height="24" fill="#2E6B52"/><rect x="471" y="73" width="14" height="24" fill="#2E6B52"/>${p}</svg><small>كل تمرين أو وجبة تسجلها بتضيف طبق على البار. 8 أكواب مياه بطبق كمان.</small></div>`}
+const V={
+'':()=>`<div class="row between"><div><h1>صباح الخير يا أحمد</h1><span class="mut">هدفك: ${S.goal}</span></div><span class="card" style="color:var(--co6);font-weight:600;padding:.5rem 1rem">🔥 12 يوم متواصل</span></div>${barbell()}
+<div class="two"><div class="card"><h2>تغذية اليوم</h2>${meter('السعرات',sum(1),2400,'سعر')}${meter('البروتين',sum(2),150,'جم')}<div class="row between"><span>المياه: ${S.water} من 8 أكواب</span><button data-a="water">أضف كوب</button></div></div>
+<div class="card"><h2>تمرين اليوم</h2><p>خلصت ${done()} من ${S.ex.length} تمارين.</p><a href="#workouts"><button class="p">افتح التمرين</button></a></div></div>`,
+workouts:()=>`<h1>تمرين اليوم: جسم كامل</h1><p class="mut">${S.days} أيام في الأسبوع</p><div class="card">${S.ex.map((e,i)=>`<label class="li"><span><input type="checkbox" data-ex="${i}" ${e[2]?'checked':''}> ${e[0]}</span><span class="mut">${e[1]}</span></label>`).join('')}</div>${meter('الإنجاز',done(),S.ex.length,'تمارين')}<a href="#tracker"><button class="p">تابع السكوات بالكاميرا</button></a>`,
+tracker:()=>`<h1>متتبع الأداء</h1><p class="mut">محاكاة: الديمو لا يفتح الكاميرا.</p><div class="two"><div class="bar" style="margin:0;text-align:center"><svg viewBox="0 0 200 190" style="max-height:300px" stroke="#1F4D3A" stroke-width="5" stroke-linecap="round" fill="none"><g id="body"></g></svg></div><div class="card"><div class="num" id="reps">${S.reps}</div>عدة<p id="cue" aria-live="polite">${S.run?'ابدأ النزول':'اضغط ابدأ'}</p><div class="row"><button class="p" data-a="run">${S.run?'إيقاف':'ابدأ'}</button><button data-a="zero">تصفير</button></div></div></div>`,
+nutrition:()=>`<h1>التغذية</h1><div class="two"><div class="card"><h2>وجبات اليوم</h2>${S.meals.map((m,i)=>`<div class="li"><span>${m[0]}<br><small class="mut">${m[1]} سعر، ${m[2]} جم بروتين</small></span><button data-del="${i}">حذف</button></div>`).join('')||'<p>سجّل أول وجبة من تصوير الأكل.</p>'}${meter('السعرات',sum(1),2400,'سعر')}</div>
+<div class="card"><h2>تصوير الأكل</h2><p class="mut">نتيجة تجريبية ثابتة. راجعها قبل الحفظ.</p>${S.scan?`<div style="font-size:3rem">🥗</div><b>كشري (طبق متوسط)</b><p>الثقة: 82٪</p><label>الوزن بالجرام<input type="number" id="grams" min="1" value="${S.scan}"></label><p id="kc">${Math.round(S.scan*1.6)} سعر تقريباً</p><button class="p" data-a="save">تأكيد وحفظ</button>`:'<button class="p" data-a="scan">جرّب صورة تجريبية</button>'}</div></div>`,
+chat:()=>`<h1>مساعد التغذية</h1><p class="mut">ردود جاهزة للعرض، مش موديل حقيقي.</p><div class="card" style="margin-top:1rem"><div aria-live="polite">${S.chat.map(c=>`<div class="msg ${c[0]?'me':''}">${c[1]}</div>`).join('')}</div><div class="row" style="margin:.8rem 0">${['آكل إيه بعد التمرين؟','فاضلي كام سعر؟','ركبتي بتوجعني'].map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div><form class="row" style="flex-wrap:nowrap"><input id="q" aria-label="سؤالك" placeholder="اكتب سؤالك"><button class="p">إرسال</button></form></div>`,
+inbody:()=>{const w=S.w,f=18.4;return `<h1>تقرير إن بودي</h1>${S.fix?'<div class="card" style="margin-top:1rem">تم تأكيد القراءات.</div>':`<div class="warn"><b>محتاج تأكيدك:</b> كتلة العضلات المقروءة 63 كجم، وده رقم كبير بالنسبة لوزنك. القيمة الصح؟<div class="row"><input id="smm" type="number" value="36" style="width:100px" aria-label="كتلة العضلات"><button class="p" data-a="fix">تأكيد القيمة</button></div></div>`}<div class="two"><div class="card"><h2>القراءات</h2>${[['الوزن',w+' كجم'],['نسبة الدهون',f+'٪'],['كتلة الدهون',(w*f/100).toFixed(1)+' كجم'],['الكتلة الخالية من الدهون',(w*(1-f/100)).toFixed(1)+' كجم'],['مؤشر كتلة الجسم',(w/1.77**2).toFixed(1)]].map(r=>`<div class="li"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div><div class="card"><h2>الوزن آخر 4 شهور</h2><svg viewBox="0 0 300 130" style="width:100%" fill="var(--mut)" font-size="11">${[83,81,79.5,w].map((v,i)=>{const h=Math.max(8,(v-60)*3.5);return `<rect x="${i*75+20}" y="${110-h}" width="36" height="${h}" rx="5" fill="#2E6B52"/><text x="${i*75+38}" y="125" text-anchor="middle">${v}</text>`}).join('')}</svg></div></div>`},
+profile:()=>`<h1>الملف الشخصي</h1><div class="two"><div class="card"><h2>بياناتك</h2><p>الهدف: ${S.goal}<br>الوزن: ${S.w} كجم<br>أيام التمرين: ${S.days}</p><button data-a="redo">تعديل البيانات</button></div><div class="card"><h2>الإشعارات</h2>${['تذكير التمرين','تذكير المياه','ملخص أسبوعي'].map((n,i)=>`<label class="li">${n}<input type="checkbox" data-pref="${i}" ${S.prefs[i]?'checked':''}></label>`).join('')}</div></div><p><button data-a="out">تسجيل الخروج</button></p>`,
+admin:()=>`<h1>لوحة الإدارة</h1><p class="mut">أرقام تجريبية</p><div class="two"><div class="card"><div class="num">248</div>مستخدم</div><div class="card"><div class="num">31</div>تمرين في المكتبة</div></div><div class="card" style="margin-top:1.2rem"><h2>حالات محتاجة مراجعة طبيب</h2>${['ألم في الركبة','ضغط دم مرتفع'].map(c=>`<div class="li"><span>${c}</span><button data-a="rev">تمت المراجعة</button></div>`).join('')}</div>`
+};
+function onboarding(){const s=S.step;return `<div class="solo"><div class="card"><h1>${['هدفك إيه؟','بياناتك','قبل ما نبدأ'][s]}</h1><div class="track"><i style="width:${(s+1)*33.4}%"></i></div>${[
+`<select id="goal" aria-label="الهدف">${['بناء عضلات','خسارة دهون','لياقة عامة'].map((g,i)=>`<option value="${i}" ${g==S.goal?'selected':''}>${g}</option>`).join('')}</select>`,
+`<label>الوزن بالكيلو<input id="w" type="number" min="30" max="250" value="${S.w}"></label><label>أيام التمرين في الأسبوع<input id="days" type="number" min="1" max="7" value="${S.days}"></label>`,
+`<div class="warn">التطبيق لا يغني عن استشارة الطبيب. لو عندك إصابة أو مرض مزمن، اسأل طبيبك قبل التمرين.</div><label><input id="ok" type="checkbox"> قرأت التنبيه وموافق</label>`][s]}<button class="p" data-a="next">${s<2?'التالي':'اعرض خطتي'}</button></div></div>`}
+const P=['M3 11l9-8 9 8v9H3z','M3 9v6M7 6v12M17 6v12M21 9v6M7 12h10','M12 6a2 2 0 100-4 2 2 0 000 4zM6 10l6-2 6 2M12 8v7l-4 7M12 15l4 7','M5 3v7a3 3 0 006 0V3M8 3v18M19 3c-3 2-3 8 0 10v8','M4 5h16v11H9l-5 4z','M4 20V10M10 20V4M16 20v-7M22 20H2','M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-8 15-8 16 0','M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6z','M5 12h.01M12 12h.01M19 12h.01'];
+const N=[['','الرئيسية'],['workouts','التمارين'],['tracker','متتبع الأداء'],['nutrition','التغذية'],['chat','المحادثة'],['inbody','إن بودي'],['profile','الملف الشخصي'],['admin','الإدارة']];
+const ic=i=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[i]}"/></svg>`;
+function NAV(r){const a=i=>`<a href="#${N[i][0]}" ${N[i][0]==r?'aria-current="page"':''}>${ic(i)}<span>${N[i][1]}</span></a>`;
+ return `<nav class="side"><b>مساعد اللياقة</b>${N.map((n,i)=>a(i)).join('')}${LB()}</nav><nav class="tabs">${[0,1,3,4].map(a).join('')}<details><summary>${ic(8)}<span>المزيد</span></summary><div class="more">${[2,5,6,7].map(a).join('')}${LB()}</div></details></nav>`}
+function render(){
+ document.documentElement.lang=L?'en':'ar';document.documentElement.dir=L?'ltr':'rtl';
+ const h=location.hash.slice(1),r=V[h]?h:'';
+ if(S.in==0)root.innerHTML=tr(`<div class="solo"><form class="card"><h1>مساعد اللياقة الذكي</h1><span class="mut">تمرينك وأكلك وقياساتك في مكان واحد.</span><input type="email" required value="demo@gym.app" aria-label="البريد"><input type="password" required value="123456" aria-label="كلمة السر"><button class="p">دخول</button><small class="mut">ديمو للعرض: كل البيانات تجريبية.</small></form></div>`)+`<div class="solo" style="margin:0 auto;text-align:center">${LB()}</div>`;
+ else if(S.in==1)root.innerHTML=tr(onboarding())+`<div class="solo" style="margin:0 auto;text-align:center">${LB()}</div>`;
+ else {root.innerHTML=tr(`<div class="app">${NAV(r)}<main>${V[r]()}</main></div>`)}
+ pose(0)}
+function pose(d){const g=$('#body');if(!g)return;const y=d*38,k=d*28;
+ g.innerHTML=`<circle cx="100" cy="${30+y}" r="13"/><path d="M100 ${43+y}V${100+y}M100 ${55+y}L65 ${75+y}M100 ${55+y}L135 ${75+y}M100 ${100+y}L${80-k} ${140+y/2}L75 180M100 ${100+y}L${120+k} ${140+y/2}L125 180"/>`}
+function stop(){clearInterval(timer);S.run=0}
+function start(){S.run=1;let t=0;timer=setInterval(()=>{t++;const d=(1-Math.cos(t/12*Math.PI))/2;pose(d);
+ if(t%12==0&&t%24)$('#cue').textContent=tr('ممتاز، اطلع');if(t%24==0){$('#reps').textContent=++S.reps;$('#cue').textContent=tr('عدة صحيحة')}},70)}
+function ask(q){if(!q.trim())return;const a=/سعر|calor/i.test(q)?`فاضلك ${Math.max(0,2400-sum(1))} سعر النهارده.`:/ركب|وجع|ألم|الم|knee|pain|hurt/i.test(q)?'وقّف التمرين اللي بيوجعك واستشر طبيب قبل ما تكمل.':/بعد التمرين|after/i.test(q)?'وجبة فيها بروتين وكربوهيدرات، زي فراخ ورز أو زبادي وموز.':'السؤال ده خارج الردود التجريبية. جرّب واحد من الأسئلة المقترحة.';
+ S.chat.push([1,q.replace(/</g,'&lt;')],[0,a]);render()}
+root.onsubmit=e=>{e.preventDefault();if(S.in==0){S.in=1;render()}else ask($('#q').value)};
+root.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.q)return ask(d.q);
+ if(d.del){S.meals.splice(d.del,1);return render()}
+ const a=d.a;if(!a)return;
+ if(a=='lang'){L^=1;stop();return render()}
+ if(a=='next'){if(S.step==0)S.goal=['بناء عضلات','خسارة دهون','لياقة عامة'][$('#goal').value];if(S.step==1){S.w=Math.min(250,Math.max(30,+$('#w').value||78));S.days=Math.min(7,Math.max(1,+$('#days').value||4))}
+  if(S.step==2){if(!$('#ok').checked)return toast('وافق على التنبيه الأول');S.in=2;location.hash=''}else S.step++}
+ if(a=='water'){S.water++;toast('اتضاف كوب')}
+ if(a=='run'){S.run?stop():start();b.textContent=tr(S.run?'إيقاف':'ابدأ');return}
+ if(a=='zero'){S.reps=0;$('#reps').textContent=0;return}
+ if(a=='scan')S.scan=350;
+ if(a=='save'){const g=+$('#grams').value;if(!(g>0))return toast('اكتب وزن أكبر من صفر');S.meals.push(['كشري',Math.round(g*1.6),Math.round(g*.055)]);S.scan=null;toast('اتحفظت الوجبة')}
+ if(a=='fix'){S.fix=1;toast('تم التأكيد')}
+ if(a=='redo'){S.in=1;S.step=0}
+ if(a=='out')S.in=0;
+ if(a=='rev'){b.textContent=tr('اتراجعت ✓');b.disabled=true;return}
+ render()};
+root.onchange=e=>{const d=e.target.dataset;if(d.ex){S.ex[d.ex][2]=e.target.checked;render()}if(d.pref){S.prefs[d.pref]=e.target.checked;toast('اتحفظ')}};
+root.oninput=e=>{if(e.target.id=='grams'){S.scan=e.target.value;$('#kc').textContent=tr(Math.round(S.scan*1.6)+' سعر تقريباً')}};
+onhashchange=()=>{stop();render();scrollTo(0,0)};
+render();
+</script>
+</body>
+</html>
